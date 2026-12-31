@@ -7,11 +7,11 @@ const readRecords = () =>
       connection.query(
         'SELECT * FROM `times` ORDER BY created_at DESC',
         (err, results) => {
+          connection.release()
           if (err) return reject(err)
           resolve(results)
         }
       )
-      connection.release()
     })
   )
 
@@ -22,12 +22,12 @@ const insertRecord = (time) =>
       connection.query(
         `INSERT INTO times (time) VALUES ('${time}')`,
         (err, result) => {
+          connection.release()
           if (err) return reject(err)
           console.log(`New time ${time} was saved to the DB`)
           resolve(result)
         }
       )
-      connection.release()
     })
   )
 
@@ -36,11 +36,11 @@ const deleteRecord = (id) =>
     pool.getConnection((err, connection) => {
       if (err) return reject(err)
       connection.query(`DELETE FROM times WHERE id=${id}`, (err, result) => {
+        connection.release()
         if (err) return reject(err)
         console.log(`Time with id ${id} was deleted from the DB`)
         resolve(result)
       })
-      connection.release()
     })
   )
 
